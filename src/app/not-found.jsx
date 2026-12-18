@@ -2,6 +2,11 @@ import Link from 'next/link';
 import Blobs from '@/components/Blobs';
 import Icon from '@/components/Icon';
 
+export const metadata = {
+  title: 'Page not found',
+  robots: { index: false, follow: false },
+};
+
 export default function NotFound() {
   return (
     <section style={{ position: 'relative', overflow: 'hidden', minHeight: '60vh', display: 'grid', placeItems: 'center' }}>

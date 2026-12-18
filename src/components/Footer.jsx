@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Logo from './Logo';
 import Icon from './Icon';
 import { stats } from '@/lib/data';
+import { GITHUB_URL } from '@/lib/site';
 
 export default function Footer() {
   const s = stats();
@@ -18,6 +19,10 @@ export default function Footer() {
               Download the full dataset
               <Icon name="download" size={14} />
             </a>
+            <a href={GITHUB_URL} className="link-arrow" target="_blank" rel="noopener noreferrer">
+              <Icon name="star" size={14} />
+              Star SupaCraft on GitHub
+            </a>
           </div>
           <div>
             <h4>Explore</h4>
@@ -25,10 +30,11 @@ export default function Footer() {
               <Link href="/find">Find investors</Link>
               <Link href="/countries">Countries</Link>
               <Link href="/data">Data analysis</Link>
+              <Link href="/faq">Q&amp;A</Link>
             </div>
           </div>
           <div>
-            <h4>Open data</h4>
+            <h4>Open data &amp; code</h4>
             <div className="footer-links">
               <a href="/data/investors-full-information.csv" download>
                 investors CSV
@@ -39,6 +45,11 @@ export default function Footer() {
               <a href="/data/investors.json" download>
                 app dataset JSON
               </a>
+              <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
+                GitHub repository
+              </a>
+              <a href="/llms.txt">llms.txt</a>
+              <a href="/sitemap.xml">sitemap.xml</a>
             </div>
           </div>
         </div>

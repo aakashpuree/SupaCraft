@@ -4,7 +4,10 @@ import Avatar from '@/components/Avatar';
 import Icon from '@/components/Icon';
 import InvestorCard from '@/components/InvestorCard';
 import Blobs from '@/components/Blobs';
+import JsonLd from '@/components/JsonLd';
+import ShareButtons from '@/components/ShareButtons';
 import { investors, findInvestor, stageLabels, aumLabel } from '@/lib/data';
+import { pageMetadata, SITE_URL, absoluteUrl, GITHUB_URL } from '@/lib/site';
 
 // Static export: pre-render one page per investor.
 export function generateStaticParams() {
@@ -14,10 +17,29 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const inv = findInvestor(slug);
-  if (!inv) return { title: 'Investor not found' };
+  if (!inv) return { title: 'Investor not found', robots: { index: false, follow: false } };
+  const title = `${inv.name} — ${inv.kind} in ${inv.country}`;
+  const fallback = `${inv.name} is a ${inv.kind}${inv.cityRaw ? ` based in ${inv.cityRaw},` : ' in'} ${inv.country}. See sectors, stages, check size and contact details — free on SupaCraft.`;
+  const description = inv.bio ? inv.bio.slice(0, 155) : fallback;
   return {
-    title: inv.name,
-    description: inv.bio ? inv.bio.slice(0, 155) : `${inv.kind} in ${inv.cityRaw || inv.country}.`,
+    ...pageMetadata({
+      title,
+      description,
+      path: `/investors/${inv.slug}`,
+      image: '/og-image.png',
+      imageAlt: `${inv.name} — ${inv.kind} in ${inv.country} on SupaCraft`,
+      type: 'profile',
+      keywords: [
+        inv.name,
+        inv.kind,
+        inv.country,
+        ...(inv.cityRaw ? [inv.cityRaw] : []),
+        ...inv.themes.slice(0, 6),
+        'investor profile',
+        'startup investors',
+      ],
+    }),
+    robots: { index: true, follow: true },
   };
 }
 
@@ -35,9 +57,42 @@ export default async function InvestorPage({ params }) {
     facebook: 'facebook',
     tiktok: 'facebook',
   };
+  const profileUrl = `${SITE_URL}/investors/${inv.slug}`;
+  const isPerson = inv.kind === 'Individual' || inv.kind === 'Angel Investor';
+  const profileJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    url: profileUrl,
+    name: `${inv.name} — ${inv.kind} in ${inv.country}`,
+    description: inv.bio || `${inv.kind} in ${inv.country}`,
+    mainEntity: {
+      '@type': isPerson ? 'Person' : 'Organization',
+      name: inv.name,
+      description: inv.bio || undefined,
+      url: inv.website || undefined,
+      image: inv.photo || inv.logo ? absoluteUrl(inv.photo || inv.logo) : undefined,
+      sameAs: socials.map(([, url]) => url),
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: inv.cityRaw || undefined,
+        addressCountry: inv.country,
+      },
+    },
+  };
+  const breadcrumbJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+      { '@type': 'ListItem', position: 2, name: 'Find investors', item: `${SITE_URL}/find` },
+      { '@type': 'ListItem', position: 3, name: inv.name, item: profileUrl },
+    ],
+  };
 
   return (
     <>
+      <JsonLd data={profileJsonLd} />
+      <JsonLd data={breadcrumbJsonLd} />
       <section style={{ position: 'relative', overflow: 'hidden' }}>
         <Blobs variant="top" />
         <div
@@ -76,6 +131,14 @@ export default async function InvestorPage({ params }) {
                   Works at <strong>{inv.worksAt}</strong>
                 </p>
               )}
+              <div className="row" style={{ marginTop: 'var(--sp-5)', gap: 'var(--sp-4)' }}>
+                <span className="eyebrow">Share this profile</span>
+                <ShareButtons
+                  url={profileUrl}
+                  title={`${inv.name} — ${inv.kind} in ${inv.country} | SupaCraft`}
+                  compact
+                />
+              </div>
             </div>
           </div>
         </div>
@@ -251,6 +314,10 @@ export default async function InvestorPage({ params }) {
                   </a>
                 )}
                 {inv.notes && <p className="sub" style={{ fontSize: 'var(--fs-micro)' }}>{inv.notes}</p>}
+                <a className="link-arrow" href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
+                  <Icon name="star" size={14} />
+                  Star SupaCraft on GitHub
+                </a>
               </div>
             </div>
           </div>

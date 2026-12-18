@@ -6,11 +6,13 @@ import { useState } from 'react';
 import Logo from './Logo';
 import ThemeToggle from './ThemeToggle';
 import Icon from './Icon';
+import { GITHUB_URL } from '@/lib/site';
 
 const LINKS = [
   { href: '/find', label: 'Find' },
   { href: '/countries', label: 'Countries' },
   { href: '/data', label: 'Data' },
+  { href: '/faq', label: 'Q&A' },
 ];
 
 export default function Navbar() {
@@ -37,13 +39,29 @@ export default function Navbar() {
               </Link>
             );
           })}
+          <a
+            href={GITHUB_URL}
+            className="nav-link nav-github only-mobile"
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setOpen(false)}
+          >
+            <Icon name="github" size={15} />
+            Star on GitHub
+          </a>
         </nav>
         <div className="nav-right">
           <ThemeToggle />
-          <Link href="/data#download" className="badge-grad hide-sm" aria-label="Open source — data downloads">
-            <Icon name="lockOpen" size={14} />
-            Open source
-          </Link>
+          <a
+            href={GITHUB_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="badge-grad hide-sm"
+            aria-label="Star SupaCraft on GitHub"
+          >
+            <Icon name="star" size={14} />
+            Star on GitHub
+          </a>
           <button
             className="icon-btn menu-btn"
             aria-label={open ? 'Close menu' : 'Open menu'}

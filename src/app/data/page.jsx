@@ -4,12 +4,29 @@ import Blobs from '@/components/Blobs';
 import BarList from '@/components/BarList';
 import StatCard from '@/components/StatCard';
 import Icon from '@/components/Icon';
+import ShareButtons from '@/components/ShareButtons';
 import { stats, fmtUsd, investors } from '@/lib/data';
+import { pageMetadata, SITE_URL } from '@/lib/site';
 
-export const metadata = {
-  title: 'Data analysis',
-  description: 'The SupaCraft investor list in numbers — countries, cities, sectors, AUM and free downloads.',
-};
+export const metadata = pageMetadata({
+  title: 'Investor data and statistics — free CSV and JSON downloads',
+  description:
+    'Explore the SupaCraft investor list in numbers — 1,184 investors, 70 countries, 335 cities, sectors, stages and $650B tracked AUM. Download the full CSV and JSON for free.',
+  path: '/data',
+  image: '/og-data.png',
+  imageAlt: 'SupaCraft data analysis — 1,184 investors across 70 countries',
+  keywords: [
+    'investor data',
+    'investor database',
+    'VC list download',
+    'investor list CSV',
+    'investor list JSON',
+    'venture capital statistics',
+    'startup funding data',
+    'open investor dataset',
+    'free investor data',
+  ],
+});
 
 function fileSize(file) {
   try {
@@ -36,6 +53,10 @@ export default function DataPage() {
             A quick analysis of the {s.total} investors on SupaCraft — who they are, where they are, and what they
             back. All of it computed live from the same open files this site ships with.
           </p>
+          <div className="row" style={{ marginTop: 'var(--sp-5)', gap: 'var(--sp-4)' }}>
+            <span className="eyebrow">Share these numbers</span>
+            <ShareButtons url={`${SITE_URL}/data`} title="SupaCraft investor data — 1,184 investors, free CSV and JSON" compact />
+          </div>
         </div>
       </section>
 

@@ -4,7 +4,21 @@ import HeroSearch from '@/components/HeroSearch';
 import Icon from '@/components/Icon';
 import InvestorCard from '@/components/InvestorCard';
 import StatCard from '@/components/StatCard';
+import FaqSection from '@/components/FaqSection';
+import JsonLd from '@/components/JsonLd';
+import ShareButtons from '@/components/ShareButtons';
 import { filterInvestors, sortInvestors, stats, investors } from '@/lib/data';
+import { faqs, homeFaqs, faqJsonLd } from '@/lib/faq';
+import { pageMetadata, SITE_TITLE, SITE_DESCRIPTION, SITE_URL, GITHUB_URL } from '@/lib/site';
+
+export const metadata = pageMetadata({
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  path: '/',
+  image: '/og-image.png',
+  imageAlt: 'SupaCraft homepage — 1,184 investors across 70 countries, free and open source',
+  absoluteTitle: true,
+});
 
 export default function HomePage() {
   const s = stats();
@@ -13,6 +27,8 @@ export default function HomePage() {
 
   return (
     <>
+      <JsonLd data={faqJsonLd(homeFaqs)} />
+
       {/* ---------- hero ---------- */}
       <section style={{ position: 'relative', overflow: 'hidden' }}>
         <Blobs />
@@ -36,6 +52,13 @@ export default function HomePage() {
                 See how it works
                 <Icon name="arrowRight" size={16} />
               </a>
+              <a href={GITHUB_URL} className="link-arrow" target="_blank" rel="noopener noreferrer">
+                <Icon name="github" size={15} />
+                Star on GitHub
+              </a>
+            </div>
+            <div className="row" style={{ justifyContent: 'center' }}>
+              <ShareButtons url={`${SITE_URL}/`} title="SupaCraft — every investor, free and open" compact />
             </div>
           </div>
 
@@ -137,6 +160,60 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* ---------- SEO intro ---------- */}
+      <section className="section" style={{ borderTop: '1px solid var(--border)' }}>
+        <div className="container">
+          <div className="seo-grid">
+            <div className="stack">
+              <h2>Find investors for your startup, without the paywall</h2>
+              <p className="sub-2" style={{ fontSize: 'var(--fs-xs)', lineHeight: 1.65 }}>
+                SupaCraft is a free investor directory built for founders who are raising their first
+                pre-seed, seed or growth round. Search {s.total} venture funds, angel investors,
+                angel networks, accelerators and family offices across {s.countries} countries and{' '}
+                {s.cities} cities. Filter by sector, investment stage, check size and location to build a
+                shortlist you can actually act on.
+              </p>
+              <p className="sub" style={{ fontSize: 'var(--fs-xs)', lineHeight: 1.65 }}>
+                Unlike paid databases, every profile, filter and download is open — no login and no Pro
+                tier. Use the public contacts, read the investor&apos;s focus and verify details on their
+                own site before you pitch.
+              </p>
+            </div>
+            <div className="stack">
+              <h2>Built in the open. Star it, run it, improve it.</h2>
+              <p className="sub-2" style={{ fontSize: 'var(--fs-xs)', lineHeight: 1.65 }}>
+                SupaCraft is open source on GitHub. Star the repository to support the project, clone it
+                to run the whole site on your own device, or open a pull request to fix or add investor
+                data. The dataset and the code behind it are available to everyone.
+              </p>
+              <div className="row">
+                <a className="btn btn-primary" href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
+                  <Icon name="star" size={15} />
+                  Star SupaCraft on GitHub
+                </a>
+                <Link className="link-arrow" href="/faq">
+                  Read the Q&amp;A
+                  <Icon name="arrowRight" size={15} />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- FAQ ---------- */}
+      <FaqSection
+        items={homeFaqs}
+        title="Questions founders ask"
+        sub="Straight answers about finding investors, using the data and running SupaCraft locally."
+      />
+      <div className="container" style={{ paddingBottom: 'var(--sp-12)', textAlign: 'center' }}>
+        <Link className="btn btn-ghost btn-lg" href="/faq">
+          See all {faqs.length} questions &amp; answers
+          <Icon name="arrowRight" size={16} />
+        </Link>
+      </div>
     </>
   );
 }
